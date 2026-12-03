@@ -329,7 +329,7 @@ def ejecutar_sesion_unity(sesion: Sesion, datos: Dict) -> None:
         print(f"\nCorrida guardada en: {archivo}\n📡 Esperando una nueva sesión desde Unity...")
     except SesionCancelada:
         print(f"\n🛑 Sesión {sesion.id} cancelada.")
-    except Exception as e:  # p. ej. API key inválida, sin saldo o sin conexión
+    except (Exception, SystemExit) as e:  # p. ej. API key inválida o faltante (OpenAILLM lanza SystemExit), sin saldo o sin conexión
         contenido = f"{type(e).__name__}: {e}"
         print(f"\n❌ Error en la sesión {sesion.id}: {contenido}")
         try:
